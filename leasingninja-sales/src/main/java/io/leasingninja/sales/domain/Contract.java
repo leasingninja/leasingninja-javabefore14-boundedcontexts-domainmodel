@@ -17,7 +17,7 @@ public class Contract {
 	private final Car car;
 	private final Amount price;
 
-	private class Calculation {
+	private static final class Calculation {
         private final LeaseTerm leaseTerm;
         private final Interest interest;
         private final Amount installment;
@@ -43,13 +43,12 @@ public class Contract {
         public boolean equals(Object object) {
             if (this == object) return true;
             if (object == null || getClass() != object.getClass()) return false;
-            if (!super.equals(object)) return false;
             Calculation that = (Calculation) object;
             return java.util.Objects.equals(leaseTerm, that.leaseTerm) && java.util.Objects.equals(interest, that.interest) && java.util.Objects.equals(installment, that.installment);
         }
 
         public int hashCode() {
-            return java.util.Objects.hash(super.hashCode(), leaseTerm, interest, installment);
+            return java.util.Objects.hash(leaseTerm, interest, installment);
         }
     }
     private Optional<Calculation> calculation;
