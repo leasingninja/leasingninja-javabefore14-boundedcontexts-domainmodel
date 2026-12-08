@@ -41,7 +41,7 @@
 	<modules>
 		<!-- <module>leasingninja-sharedkernel</module> -->
 		<module>leasingninja-sales</module>
-		<module>leasingninja-riskmanagement</module>
+		<module>leasingninja-riskassessment</module>
 		<module>leasingninja-webapp</module>
 	</modules>
 
@@ -213,7 +213,7 @@
 				<configuration>
 					<argLine>
 						- -patch-module io.leasingninja.sales=src/main/java
-						- -patch-module io.leasingninja.riskmanagement=src/main/java
+						- -patch-module io.leasingninja.riskassessment=src/main/java
 					</argLine>
 				</configuration>
 				-->

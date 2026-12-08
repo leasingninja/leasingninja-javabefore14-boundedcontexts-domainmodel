@@ -1,7 +1,7 @@
 package io.leasingninja.sales.application;
 
 import io.hschwentner.dddbits.annotation.ApplicationService;
-import io.leasingninja.riskmanagement.application.InboxApplicationService;
+import io.leasingninja.riskassessment.application.InboxApplicationService;
 import io.leasingninja.sales.domain.ContractNumber;
 import io.leasingninja.sales.domain.Contracts;
 import io.leasingninja.sales.domain.SignDate;
@@ -10,11 +10,11 @@ import io.leasingninja.sales.domain.SignDate;
 public class SignContract {
 
 	private final Contracts contracts;
-	private final InboxApplicationService riskmanagementInbox;
+	private final InboxApplicationService riskassessmentInbox;
 
-	public SignContract(Contracts contracts, InboxApplicationService riskmanagementInbox) {
+	public SignContract(Contracts contracts, InboxApplicationService riskassessmentInbox) {
 		this.contracts = contracts;
-		this.riskmanagementInbox = riskmanagementInbox;
+		this.riskassessmentInbox = riskassessmentInbox;
 	}
 	
 	public void with(ContractNumber number, SignDate signDate) {
@@ -27,7 +27,7 @@ public class SignContract {
 		
 		this.contracts.save(contract);
 		
-		riskmanagementInbox.confirmSignedContract(number.value(), signDate.year(), signDate.month(), signDate.day());
+		riskassessmentInbox.confirmSignedContract(number.value(), signDate.year(), signDate.month(), signDate.day());
 	}
 
 }
