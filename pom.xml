@@ -36,6 +36,7 @@
 		<junit.platform.version>1.9.0</junit.platform.version>
 		<assertj.version>3.27.7</assertj.version>
 		<mockito.version>5.25.0</mockito.version>
+		<byte-buddy.version>1.18.17</byte-buddy.version> <!-- for Mockito; Spring Boot 2.7 manages an older one -->
 		<archunit.version>0.23.1</archunit.version>
 	</properties>
 
@@ -48,6 +49,16 @@
 
 	<dependencyManagement>
 		<dependencies>
+			<dependency>
+				<groupId>net.bytebuddy</groupId>
+				<artifactId>byte-buddy</artifactId>
+				<version>${byte-buddy.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>net.bytebuddy</groupId>
+				<artifactId>byte-buddy-agent</artifactId>
+				<version>${byte-buddy.version}</version>
+			</dependency>
 			<dependency>
 				<groupId>org.junit</groupId>
 				<artifactId>junit-bom</artifactId>
