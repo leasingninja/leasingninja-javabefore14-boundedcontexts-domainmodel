@@ -23,6 +23,7 @@
 		<!--	<surefire.version>2.22.2</surefire.version> -->
 
 		<!-- Libraries -->
+		<jspecify.version>1.0.1</jspecify.version>
         <jmolecules.version>1.6.0</jmolecules.version>
         <jmolecules-integrations.version>1.6.0</jmolecules-integrations.version>
 		<dddbits.version>0.0.1</dddbits.version>
@@ -67,6 +68,11 @@
 	</dependencyManagement>
 
 	<dependencies>
+		<dependency>
+			<groupId>org.jspecify</groupId>
+			<artifactId>jspecify</artifactId>
+			<version>${jspecify.version}</version>
+		</dependency>
 		<dependency>
 			<groupId>org.jmolecules</groupId>
 			<artifactId>jmolecules-layered-architecture</artifactId>

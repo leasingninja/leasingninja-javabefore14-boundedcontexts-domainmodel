@@ -1,10 +1,14 @@
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Henning Schwentner
  *
  */
+@NullMarked
 module io.leasingninja.riskassessment {
 	exports io.leasingninja.riskassessment.application;
 
+	requires org.jspecify;
 	requires org.slf4j;
 
     requires org.jmolecules.architecture.layered;

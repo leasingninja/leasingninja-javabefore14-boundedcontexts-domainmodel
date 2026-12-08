@@ -38,6 +38,18 @@ public class Amount {
 		return currency;
 	}
 
+	public Amount add(Amount otherAmount) {
+		assert this.currency == otherAmount.currency;
+
+		return ofCents(this.amountInCents + otherAmount.amountInCents, this.currency);
+	}
+
+	public Amount subtract(Amount otherAmount) {
+		assert this.currency == otherAmount.currency;
+
+		return ofCents(this.amountInCents - otherAmount.amountInCents, this.currency);
+	}
+
 	@Override
 	public String toString() {
 		return currency() + " " + amount();

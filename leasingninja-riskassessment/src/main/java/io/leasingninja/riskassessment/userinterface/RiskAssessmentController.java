@@ -47,7 +47,7 @@ public class RiskAssessmentController {
 		model.addAttribute(
 				"contracts",
 				contractModels);
-		return "contracts";
+		return "riskassessment/contracts";
 	}
 	
 	// Todo: really needed?
@@ -69,7 +69,7 @@ public class RiskAssessmentController {
 		model.addAttribute("contract", vertragModel);
 		model.addAttribute("editing_disabled", contract.isVoted());
 
-		return "contract";
+		return "riskassessment/contract";
 	}
 
 	@GetMapping("/riskassessment/rating")
@@ -86,7 +86,7 @@ public class RiskAssessmentController {
 		model.addAttribute("contract", contractModel);
 		model.addAttribute("editing_disabled", contract.isVoted());
 
-		return "rating";
+		return "riskassessment/rating";
 	}
 
 	@PostMapping("/riskassessment/rate_contract")
